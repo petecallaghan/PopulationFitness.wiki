@@ -29,7 +29,14 @@ Mutation is applied bit-by-bit to the entire gene of an offspring. A mutation pr
 * Epochs in which the fitness function changes 
 * Fitness function(s)
 
-# Data Structures
+# Key Data Structures
 
-* 2 dimensional array of string genes: Unknowns[ individuals, genes ]
-* 
+* 2D array of gene bits: Strings[ individuals, gene bits]
+* 2D array of gene integers: Integers[ individuals, genes ]
+* 2D array of mapped gene real numbers: Unknowns[ individuals, genes ]
+* 2D array of fitness results: Fitness[ individuals ]
+* 2D array of individual ages : Age[ individuals ]
+* 1D array of epochs [ epoch ]
+* 2D array of offspring gene bits : BabyStrings[ individuals, gene bits]
+
+The modifications to the population are managed by copying some of these structures at each generation. 
