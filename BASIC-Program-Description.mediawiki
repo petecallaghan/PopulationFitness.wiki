@@ -11,14 +11,23 @@ Version = Feb 2016
 -----------------------------------------------------------------------
 
 The method is as follows:
+
 Start by creating a population of binary strings, for example 1000110111 (in the end our string will we thousands of digits). Each string is an individual person (and is also called a member of the population).
 Each string can be sub-divided into substrings, with the number of substrings being equal to the number of unknowns in the problem.
+
 In a problem with only 2 unknowns and the string given above, the substrings would be 10001 and 10111, because each substring is the same length.
+
 For this program we consider each human gene to be an unknown. So, if there are 25,000 genes in a person we will need 25,000 sub-strings (i.e. 25,000 unknowns).
-Having formed the substrings we need to decode these into real numbers. This requires knowing the range the numbers might take. For example in a normal GA
-we might be trying to find x1 and x2 such that sin(x1)*sin(x2) takes its maximum value when x1 and x2 can take values from 0 to pi. So in this case
+
+Having formed the substrings we need to decode these into real numbers. This requires knowing the range the numbers might take. 
+
+For example in a normal GA
+we might be trying to find x1 and x2 such that sin(x1)*sin(x2) takes its maximum value when x1 and x2 can take values from 0 to pi. 
+
+So in this case
 the range is 0 to pi. (In general, there is no need for the substring to be the same length, although the coding is more difficult it it isn't,
 but the range in general can be very different for each variable.)
+
 Having obtained the binary substrings we can easily turn these into decimal integers. In this program the normal relationship between binary and
 decimal integer is used, i.e. 00011 = 3. However, it is also common for genetic algorithms to use a grey coding for this step. Having got the
 integers these are mapped to reals over the range. In this program we use a simple liner mapping, so for the problem just mentioned 00000=0 and
@@ -26,10 +35,10 @@ integers these are mapped to reals over the range. In this program we use a simp
 Having got the reals, these are inserted into the fitness function. The fitness of an individual is given by the value of the function.
 
 Example if:
-string = 1111100000
-substrings = 11111 and 00000
-reals = 3.14159 and 0.0
-fitness of individual = sin(3.14159)*sin(0) = 0
+    string = 1111100000
+    substrings = 11111 and 00000
+    reals = 3.14159 and 0.0
+    fitness of individual = sin(3.14159)*sin(0) = 0
 
 In a normal GA we would use the fitness to decide if an individual gets to breed. And then replace some of the population with these new individuals.
 And the total number of individuals (the population) would stay the same. Here we don't fix the population, nor do we decide who breeds. We simply decide who
