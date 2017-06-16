@@ -30,4 +30,6 @@ Mutation is applied bit-by-bit to the entire gene of an offspring. A mutation pr
 * Fitness function(s)
 
 # Data Structures
-?
+
+* 2 dimensional array of string genes: Unknowns[ individuals, genes ]
+* 
