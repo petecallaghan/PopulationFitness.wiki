@@ -18,7 +18,7 @@ Mates chosen are adjacent in the collection of individuals. Because the collecti
 # Mutation
 Mutation is applied bit-by-bit to the entire gene of an offspring. A mutation probability controls the decision to mutate a gene bit or not, flipping the bit (1<->0) if it is to be mutated. 
 
-#Model Configuration
+# Model Configuration
 * Number of genes per individual
 * Size of genes (bits per gene)
 * Number of years to run the model
