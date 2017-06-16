@@ -41,6 +41,7 @@ Example if:
     fitness of individual = sin(3.14159)*sin(0) = 0
 
 In a normal GA we would use the fitness to decide if an individual gets to breed. And then replace some of the population with these new individuals.
+
 And the total number of individuals (the population) would stay the same. Here we don't fix the population, nor do we decide who breeds. We simply decide who
 lives. This means rather than the main loop in the GA being over generations, it is a loop over years. If more babies are born than people die the
 population increases. We don't need to preferentially breed from the fittest individuals, because the fitter individuals live longer and hence have more
@@ -49,44 +50,45 @@ peak of the fitness function we have other simpler possibilities. For example: I
 
 Program outline:
 
-declare subroutines
-define all global constants
-dimension all arrays - many of these will be redimensioned as the population grows
-open the output files
-create initial population of strings.
-decode the population into substrings, integers and reals
-find the fitness of each member of the population - there are a series of base fitness functions to choose from each with a slightly different
-version during each epoch, with note: these cannot be negative
+    declare subroutines
+    define all global constants
+    dimension all arrays - many of these will be redimensioned as the population grows
+    open the output files
+    create initial population of strings.
+    decode the population into substrings, integers and reals
+    find the fitness of each member of the population - there are a series of base fitness functions to choose from each with a slightly different version during each epoch, with note: these cannot be negative
 
-loop (over all years of the simulation)
-   kill off any individuals that fail the fitness test.
-   the array of individuals now has many missing slots where individuals have been killed - we need to shuffle the still alive individuals up to one end
-   we do this with a temporary set of arrays (NewString, NewFitness, etc.) to hold the individuals still alive
-   Now refill the original arrays that hold the population so all slots are used.
-   Loop (over the whole population choosing pairs to mate)
-       each pair produces one offspring via crossover (i.e. a baby uses some of the binary string from each parent
-   end (loop)
-   apply mutation to the babies
-   insert the babies into the population (using subroutine Replace)
-   decode the new population into substrings, integers and reals
-   find the fitness of the individuals
-   print various statistics about the population to the output files
-end (loop)
+    loop (over all years of the simulation)
+       kill off any individuals that fail the fitness test.
+       the array of individuals now has many missing slots where individuals have been killed - we need to shuffle the still alive individuals up to one end
+       we do this with a temporary set of arrays (NewString, NewFitness, etc.) to hold the individuals still alive
+       Now refill the original arrays that hold the population so all slots are used.
+       Loop (over the whole population choosing pairs to mate)
+           each pair produces one offspring via crossover (i.e. a baby uses some of the binary string from each parent
+       end (loop)
+       apply mutation to the babies
+       insert the babies into the population (using subroutine Replace)
+       decode the new population into substrings, integers and reals
+       find the fitness of the individuals
+       print various statistics about the population to the output files
+    end (loop)
 
 
 Experimental outline
-create a wide range of fitness functions and prove our hypothesis is true for all of them
-create a wide range of changes in the fitness test and show our hypothesis is true for all of them
+    create a wide range of fitness functions and prove our hypothesis is true for all of them
+    create a wide range of changes in the fitness test and show our hypothesis is true for all of them
+
 For example if fitness = sin(x1)+sin(x2) we might after a time change this to fitness in such a way that only a high
 value is generated for very high values of x2. If sin(x2) was the ability to deal with dehydration due to impact of diarrhea
 caused by a virus, then this would kill all but the finest. Although intellectually easy to think about in this
 way, it is hard to think about how to change the fitness function in just the right way. For example, it must
 continue to generate numbers over the same range as before (for example, 0 to 1).
+
 The alternative approach would be to leave the fitness function static, but change the kill function.
-For example, this might change from
-   kill if fitness < RND
-to
-   kill if fitness < RND or x2 <0.99
+    For example, this might change from
+       kill if fitness < RND
+    to
+       kill if fitness < RND or x2 <0.99
 this would easily kill off those unable to deal with the virus.
 
 The program is currently split into MaxEpoch possible epochs. In each boundary the fitness function can be different (this could be changed to the kill function
