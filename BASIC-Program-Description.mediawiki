@@ -1,4 +1,4 @@
- non-stationary population Genetic Algorithm.
+non-stationary population Genetic Algorithm.
 
 David A. Coley
 
