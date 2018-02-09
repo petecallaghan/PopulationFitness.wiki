@@ -54,5 +54,5 @@
 
 # Note: 
 1. Epochs are consecutive years that have the same properties, such as the kill constants, breeding probability and target population size. 
-1. Pseudo-random number sequences are used for selecting individuals to kill and pairs to breed, gene bits to mutate and to generate the genetic coding of the initial population. 
+1. Pseudo-random number sequences are used for selecting individuals to kill, pairs to breed, inheritance cross-over point, gene bits to mutate and to generate the genetic coding of the initial population. 
 
